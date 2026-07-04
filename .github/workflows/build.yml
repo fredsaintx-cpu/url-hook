@@ -10,7 +10,7 @@ jobs:
       - name: Build
         run: |
           SDK=$(xcrun --sdk iphoneos --show-sdk-path)
-          xcrun clang -arch arm64 -arch arm64e -isysroot "$SDK" -miphoneos-version-min=14.0 -dynamiclib -fobjc-arc -o url_hook.dylib url_hook.c
+          xcrun clang -arch arm64 -arch arm64e -isysroot "$SDK" -miphoneos-version-min=14.0 -dynamiclib -fobjc-arc -framework Foundation -o url_hook.dylib url_hook.c
           file url_hook.dylib
           ldid -S url_hook.dylib
           ls -la url_hook.dylib
