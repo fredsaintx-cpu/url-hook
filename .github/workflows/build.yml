@@ -1,0 +1,20 @@
+name: Build URL Hook Dylib
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ldid
+        run: brew install ldid
+      - name: Build
+        run: |
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          xcrun clang -arch arm64 -arch arm64e -isysroot "$SDK" -miphoneos-version-min=14.0 -dynamiclib -fobjc-arc -o url_hook.dylib url_hook.c
+          file url_hook.dylib
+          ldid -S url_hook.dylib
+          ls -la url_hook.dylib
+      - uses: actions/upload-artifact@v4
+        with:
+          name: url_hook.dylib
+          path: url_hook.dylib
